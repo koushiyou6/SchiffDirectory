@@ -20,7 +20,7 @@ Everything is static: no build step, no dependencies, Python standard library on
 
 `sitemap.xml` and `robots.txt` carry the placeholder `https://USERNAME.github.io/REPOSITORY/`. Replace it with the site's real address (one command from the repository root):
 
-    sed -i 's#https://USERNAME.github.io/REPOSITORY/#https://koushiyou6.github.io/SchiffDirectory/#g' sitemap.xml robots.txt
+    sed -i 's#https://USERNAME.github.io/REPOSITORY/#https://schiffdirectory.com/#g' sitemap.xml robots.txt
 
 Then in [Google Search Console](https://search.google.com/search-console): add a URL-prefix property for the site address, verify it (the HTML-file method: put Google's `google….html` file at the repository root and push), and under **Sitemaps** submit `sitemap.xml`. Use **URL inspection → Request indexing** on the home page to hurry the first crawl.
 

@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://koushiyou6.github.io/SchiffDirectory/</loc>
+    <loc>https://schiffdirectory.com/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://koushiyou6.github.io/SchiffDirectory/watch.html</loc>
+    <loc>https://schiffdirectory.com/watch.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://koushiyou6.github.io/SchiffDirectory/concerts.html</loc>
+    <loc>https://schiffdirectory.com/concerts.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

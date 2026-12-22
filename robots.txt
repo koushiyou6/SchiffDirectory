@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://koushiyou6.github.io/SchiffDirectory/sitemap.xml
+Sitemap: https://schiffdirectory.com/sitemap.xml
