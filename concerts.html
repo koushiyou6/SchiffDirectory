@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upcoming concerts · András Schiff: a fan directory</title>
+<meta name="description" content="András Schiff's upcoming concerts, refreshed automatically from the ECM Records artist page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{--paper:#faf5e3;--ink:#000;color-scheme:light}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"TeX Gyre Termes",Tinos,"Times New Roman",Times,serif;font-size:17px;line-height:1.5;padding-block:48px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:68ch;margin:0 auto}
+h1{font-size:30px;font-weight:700;margin:0 0 4px;line-height:1.15}
+h2{font-size:15px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;margin:36px 0 8px;padding-bottom:3px;border-bottom:1px solid var(--ink)}
+p{margin:0 0 12px}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+nav{margin:0 0 28px}nav a{margin-right:18px}
+ul{list-style:none;margin:0;padding:0}
+li{margin:0 0 10px;display:grid;grid-template-columns:7.5em 1fr;gap:0 12px}
+li .d{font-variant-numeric:tabular-nums}
+.small{font-size:15px}
+@media (max-width:480px){li{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>András Schiff: a fan directory</h1>
+<p class="small">Upcoming concerts</p>
+<nav><a href="index.html">Videos by composer</a> <a href="watch.html">Where to watch</a> <a href="concerts.html">Upcoming concerts</a></nav>
+
+<p id="status">Loading the list…</p>
+<div id="list"></div>
+
+<p class="small" style="margin-top:36px">The list is read once a week from the <a href="https://ecmrecords.com/artists/andras-schiff/">ECM Records artist page</a>, which carries Schiff's schedule with a link to each hall. Programmes, where announced, are on <a href="https://bachtrack.com/search-events/performer=sir-andras-schiff">Bachtrack</a>; Deutsche Grammophon keeps a <a href="https://www.deutschegrammophon.com/en/artists/andrasschiff/on-tour">tour page</a> too. Past dates drop off automatically.</p>
+
+<noscript><p>This page needs JavaScript to show the list; the data is in <a href="data/concerts.json">data/concerts.json</a>.</p></noscript>
+
+<script>
+(async function(){
+  const status=document.getElementById('status'), list=document.getElementById('list');
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  let data;
+  try{
+    const r=await fetch('data/concerts.json',{cache:'no-cache'});
+    if(!r.ok) throw new Error(r.status);
+    data=await r.json();
+  }catch(e){ status.textContent='The list could not be loaded.'; return; }
+  const today=new Date(); today.setHours(0,0,0,0);
+  const items=(data.concerts||[]).filter(c=>new Date(c.date+'T00:00:00')>=today).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  if(!items.length){ status.textContent='No dates listed at the moment.'; return; }
+  const upd=data.updated?new Date(data.updated):null;
+  status.textContent=items.length+' dates, as listed by ECM'+(upd?' on '+upd.getDate()+' '+months[upd.getMonth()]+' '+upd.getFullYear():'')+'.';
+  let month='', ul=null;
+  for(const c of items){
+    const d=new Date(c.date+'T00:00:00');
+    const key=months[d.getMonth()]+' '+d.getFullYear();
+    if(key!==month){ month=key; const h=document.createElement('h2'); h.textContent=key; list.appendChild(h); ul=document.createElement('ul'); list.appendChild(ul); }
+    const li=document.createElement('li');
+    const sd=document.createElement('span'); sd.className='d'; sd.textContent=d.getDate()+' '+months[d.getMonth()].slice(0,3)+' '+d.getFullYear(); li.appendChild(sd);
+    const sv=document.createElement('span');
+    const place=[c.venue,c.city,c.country].filter(Boolean).join(', ');
+    if(c.url){ const a=document.createElement('a'); a.href=c.url; a.textContent=place; sv.appendChild(a); } else sv.textContent=place;
+    if(c.title){ sv.appendChild(document.createTextNode(' — '+c.title)); }
+    li.appendChild(sv); ul.appendChild(li);
+  }
+})();
+</script>
+
+</main>
+</body>
+</html>
